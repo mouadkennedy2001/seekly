@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   const supabase = client(request);
   if (!supabase) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { data, error } = await supabase
-    .from("search_history")
+    .from("seekly_search_history")
     .select("id, query, created_at")
     .order("created_at", { ascending: false })
     .limit(50);
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
   if (!query || !query.trim()) return NextResponse.json({ error: "Missing query" }, { status: 400 });
   const { data: userData, error: userErr } = await supabase.auth.getUser();
   if (userErr || !userData.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const { error } = await supabase.from("search_history").insert({
+  const { error } = await supabase.from("seekly_search_history").insert({
     user_id: userData.user.id,
     query: query.trim().slice(0, 200),
   });
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
 export async function DELETE(request: NextRequest) {
   const supabase = client(request);
   if (!supabase) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const { error } = await supabase.from("search_history").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+  const { error } = await supabase.from("seekly_search_history").delete().neq("id", "00000000-0000-0000-0000-000000000000");
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
   return NextResponse.json({ ok: true });
 }
