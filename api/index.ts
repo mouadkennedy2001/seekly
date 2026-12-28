@@ -1,1 +1,3 @@
-export { default } from "./[...path]";
+import { createApp } from "../server/dist/app.js";
+
+export default createApp();
