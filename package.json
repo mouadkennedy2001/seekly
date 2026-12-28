@@ -1,30 +1,26 @@
 {
   "name": "seekly",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+  "description": "Seekly — private, bilingual (AR/EN) independent web search engine",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=20.19"
   },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.121.0",
-    "@upstash/redis": "^1.41.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^1.96.0",
-    "next": "^14.2.35",
-    "react": "^18",
-    "react-dom": "^18"
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c green,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=client && npm run build --workspace=server",
+    "start": "npm run start --workspace=server",
+    "typecheck": "npm run typecheck --workspace=client && npm run typecheck --workspace=server",
+    "audit": "npm audit --omit=dev"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "^14.2.35",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
   }
 }
