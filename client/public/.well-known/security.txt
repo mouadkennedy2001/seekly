@@ -1,0 +1,4 @@
+Contact: mailto:mouad.kennedy.2001@gmail.com
+Preferred-Languages: en, ar
+Canonical: https://seekly-omega.vercel.app/.well-known/security.txt
+Policy: /security

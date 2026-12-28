@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/history
+Disallow: /api/search
+Disallow: /api/suggest
+
+# Seekly respects user privacy: no tracking, no personal data in URLs.
